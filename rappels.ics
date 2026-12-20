@@ -1,0 +1,302 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Mission London//FR
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Mission London 🇬🇧
+X-WR-TIMEZONE:Europe/London
+BEGIN:VEVENT
+UID:veille-1@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261225T190000Z
+DTEND:20261225T191500Z
+SUMMARY:🌙 Demain — J1 : Welcome to London !
+DESCRIPTION:Départ 04h45 (heure belge). Réservations : 09h29 Eurotunnel a
+ ller\, 10h45 Rocksalt\, Folkestone. Trains : Boxing Day : pas de train (on
+  roule).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J1 : Welcome to London !
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-eurotunnel-aller@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261226T082900Z
+DTEND:20261226T092900Z
+SUMMARY:🎟️ Eurotunnel aller
+DESCRIPTION:Départ de Calais (heure belge). Check-in vers 8h30.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Eurotunnel aller (09h29 heure belge)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-rocksalt@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261226T104500Z
+DTEND:20261226T114500Z
+SUMMARY:🎟️ Rocksalt\, Folkestone
+DESCRIPTION:4-5 Fishmarket\, CT19 6AA Tél. 01303 212070
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Rocksalt\, Folkestone (10h45)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:veille-2@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261226T200000Z
+DTEND:20261226T201500Z
+SUMMARY:🌙 Demain — J2 : Big Ben\, la grande roue et la Tamise
+DESCRIPTION:Départ 08h00. Capitaine : Anouck. Réservations : 12h00 London
+  Eye\, 14h20 Bateau Thames River Sightseeing\, 15h50 Tower Bridge Exhibiti
+ on. Trains : Horaire du dimanche. Vérifiez l’heure du train dans Cityma
+ pper.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J2 : Big Ben\, la grande roue et la Tamise
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-london-eye@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261227T120000Z
+DTEND:20261227T130000Z
+SUMMARY:🎟️ London Eye
+DESCRIPTION:Sur place à 11h45 (contrôle de sécurité).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : London Eye (12h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-bateau@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261227T142000Z
+DTEND:20261227T152000Z
+SUMMARY:🎟️ Bateau Thames River Sightseeing
+DESCRIPTION:Westminster Pier → Tower Bridge. Ponton à 14h10.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Bateau Thames River Sightseeing (14h20)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-tower-bridge@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261227T155000Z
+DTEND:20261227T165000Z
+SUMMARY:🎟️ Tower Bridge Exhibition
+DESCRIPTION:Entrée tour nord-ouest. Sur place à 15h35.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Tower Bridge Exhibition (15h50)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:veille-3@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261227T200000Z
+DTEND:20261227T201500Z
+SUMMARY:🌙 Demain — J3 : Journée magique : Pixar\, bulles et Winter Wo
+ nderland
+DESCRIPTION:Départ 08h00. Capitaine : Charlie. Réservations : 10h30 Mundo
+  Pixar Experience\, 14h00 Bubble Planet\, 17h00 Hyde Park Winter Wonderlan
+ d : entrée\, ~18h00 Winter Wonderland : patinoire (conseillé). Trains : 
+ Férié : horaire du dimanche. Vérifiez l’heure du train dans Citymappe
+ r.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J3 : Journée magique : Pixar\, bulles et Winter Won
+ derland
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-pixar@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261228T103000Z
+DTEND:20261228T113000Z
+SUMMARY:🎟️ Mundo Pixar Experience
+DESCRIPTION:Fulton Road\, Wembley. Sur place à 10h15.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Mundo Pixar Experience (10h30)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-bubble@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261228T140000Z
+DTEND:20261228T150000Z
+SUMMARY:🎟️ Bubble Planet
+DESCRIPTION:Fulton Road\, Wembley. Chaussettes !
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Bubble Planet (14h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-ww-entree@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261228T170000Z
+DTEND:20261228T180000Z
+SUMMARY:⏳ Hyde Park Winter Wonderland : entrée
+DESCRIPTION:Créneau d’entrée d’1 h\, obligatoire. On reste jusqu’à
+  la fermeture. — ⏳ à réserver !
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Hyde Park Winter Wonderland : entrée (17h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-ww-patinoire@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261228T180000Z
+DTEND:20261228T190000Z
+SUMMARY:⏳ Winter Wonderland : patinoire (conseillé)
+DESCRIPTION:Créneaux qui partent vite. Il existe un forfait glace : patino
+ ire + royaume de glace + toboggan. Manèges : sans contact sur place. — 
+ ⏳ à réserver !
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Winter Wonderland : patinoire (conseillé) (vers 
+ 18h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:veille-4@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261228T200000Z
+DTEND:20261228T201500Z
+SUMMARY:🌙 Demain — J4 : Dinosaures\, Harrods & shopping
+DESCRIPTION:Départ 09h00. Capitaine : Agathe. Réservations : 10h15 Brunch
+  Brother Marcus\, 11h45 Natural History Museum\, 14h15 Réalité virtuelle
+  au musée\, 19h00 Poppies Soho. Trains : Horaire normal. Vérifiez l’he
+ ure du train dans Citymapper.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J4 : Dinosaures\, Harrods & shopping
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-brother-marcus@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261229T101500Z
+DTEND:20261229T111500Z
+SUMMARY:🎟️ Brunch Brother Marcus
+DESCRIPTION:1-3 Pelham Street\, SW7 2ND Tél. +44 20 3146 0404
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Brunch Brother Marcus (10h15)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-nhm@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261229T114500Z
+DTEND:20261229T124500Z
+SUMMARY:🎟️ Natural History Museum
+DESCRIPTION:Entrée gratuite avec créneau.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Natural History Museum (11h45)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-vr@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261229T141500Z
+DTEND:20261229T151500Z
+SUMMARY:🎟️ Réalité virtuelle au musée
+DESCRIPTION:Au point de rendez-vous 10 min avant.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Réalité virtuelle au musée (14h15)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-poppies@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261229T190000Z
+DTEND:20261229T200000Z
+SUMMARY:🎟️ Poppies Soho
+DESCRIPTION:55 Old Compton Street
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Poppies Soho (19h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:veille-5@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261229T200000Z
+DTEND:20261229T201500Z
+SUMMARY:🌙 Demain — J5 : Piccadilly\, Hamleys & Wicked
+DESCRIPTION:Départ 08h00. Capitaine : Les 3 capitaines. Réservations : 14
+ h30 Wicked\, Apollo Victoria. Trains : Horaire normal. Vérifiez l’heure
+  du train dans Citymapper.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J5 : Piccadilly\, Hamleys & Wicked
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-wicked@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261230T143000Z
+DTEND:20261230T153000Z
+SUMMARY:🎟️ Wicked\, Apollo Victoria
+DESCRIPTION:Devant le théâtre vers 14h. Fin vers 17h15.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Wicked\, Apollo Victoria (14h30)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:veille-6@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261230T200000Z
+DTEND:20261230T201500Z
+SUMMARY:🌙 Demain — J6 : Bye bye London !
+DESCRIPTION:Départ 07h00. Réservations : 10h00 Eurotunnel retour. Trains 
+ : Départ en voiture.
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Demain — J6 : Bye bye London !
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:resa-eurotunnel-retour@mission-london
+DTSTAMP:20261220T090000Z
+DTSTART:20261231T100000Z
+DTEND:20261231T110000Z
+SUMMARY:🎟️ Eurotunnel retour
+DESCRIPTION:Présence au terminal de Folkestone (heure anglaise).
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Dans 30 min : Eurotunnel retour (10h00)
+TRIGGER:-PT30M
+END:VALARM
+END:VEVENT
+END:VCALENDAR

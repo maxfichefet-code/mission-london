@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Mission London</title>
+  <meta name="description" content="Notre carnet de voyage à Londres, 26 → 31 décembre 2026.">
+  <meta name="theme-color" content="#15213d">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mission London">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="sim" hidden></div>
+  <main id="view" aria-live="polite"></main>
+
+  <nav class="tabs" aria-label="Navigation">
+    <a href="#accueil" data-tab="accueil"><span>🏠</span>Accueil</a>
+    <a href="#programme" data-tab="programme"><span>🗓️</span>Programme</a>
+    <a href="#capitaine" data-tab="capitaine"><span>🧭</span>Capitaine</a>
+    <a href="#resas" data-tab="resas"><span>🎟️</span>Résas</a>
+    <a href="#infos" data-tab="infos"><span>ℹ️</span>Infos</a>
+  </nav>
+
+  <div id="modal" class="modal" hidden></div>
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
