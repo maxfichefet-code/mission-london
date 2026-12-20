@@ -357,6 +357,41 @@ const TRIP = {
   lexique: [['Mind the gap', 'Attention à la marche entre le quai et le train'], ['Way out', 'Sortie'], ['Queue', 'La file (les Anglais adorent faire la queue !)'], ['Cheers', 'Merci / santé'], ['Loo', 'Les toilettes'], ['Takeaway', 'À emporter'], ['Bill, please', 'L’addition, s’il vous plaît'], ['Top deck', 'Étage supérieur du bus (premier rang = meilleure place)']]
 };
 
+/* Lieux du programme pour la carte (positions approximatives, à ~100 m près).
+   La maison de Helen n'est volontairement pas ici : on l'enregistre dans l'appli. */
+const PLACES = [
+  { day: 1, t: '14:30', e: '🦕', n: 'Dinosaures de Crystal Palace Park', lat: 51.4190, lng: -0.0670 },
+  { day: 0, e: '🚆', n: 'West Norwood station', d: 'Notre « porte d’entrée » dans Londres', lat: 51.4316, lng: -0.1038 },
+  { day: 0, e: '🚆', n: 'London Victoria', d: 'Gare : trains Southern + Victoria / District line', lat: 51.4952, lng: -0.1441 },
+  { day: 2, t: '09:05', e: '👑', n: 'Buckingham Palace', lat: 51.5014, lng: -0.1419 },
+  { day: 2, t: '09:50', e: '🦢', n: 'St James’s Park (pélicans)', lat: 51.5025, lng: -0.1348 },
+  { day: 2, t: '10:30', e: '🐎', n: 'Horse Guards & Downing Street', lat: 51.5045, lng: -0.1278 },
+  { day: 2, t: '11:00', e: '🕰️', n: 'Big Ben & Westminster Abbey', lat: 51.5005, lng: -0.1255 },
+  { day: 2, t: '12:00', e: '🎡', n: 'London Eye', resa: true, lat: 51.5033, lng: -0.1196 },
+  { day: 2, t: '12:45', e: '🍴', n: 'South Bank (Winter Market)', lat: 51.5058, lng: -0.1166 },
+  { day: 2, t: '14:20', e: '⛴️', n: 'Westminster Pier (bateau)', resa: true, lat: 51.5017, lng: -0.1236 },
+  { day: 2, t: '15:00', e: '🏰', n: 'Tower of London', lat: 51.5081, lng: -0.0759 },
+  { day: 2, t: '15:50', e: '🌉', n: 'Tower Bridge Exhibition', resa: true, lat: 51.5055, lng: -0.0754 },
+  { day: 2, t: '17:45', e: '🎄', n: 'Trafalgar Square (sapin)', lat: 51.5080, lng: -0.1281 },
+  { day: 2, t: '19:00', e: '🏮', n: 'Chinatown (Gerrard Street)', lat: 51.5116, lng: -0.1312 },
+  { day: 3, t: '09:45', e: '🏟️', n: 'Stade de Wembley (Olympic Way)', lat: 51.5585, lng: -0.2810 },
+  { day: 3, t: '10:30', e: '✨', n: 'Mundo Pixar & Bubble Planet (Fulton Road)', resa: true, lat: 51.5598, lng: -0.2852 },
+  { day: 3, t: '12:30', e: '🍴', n: 'Boxpark Wembley', lat: 51.5596, lng: -0.2826 },
+  { day: 3, t: '17:00', e: '🎢', n: 'Hyde Park Winter Wonderland', resa: true, lat: 51.5068, lng: -0.1560 },
+  { day: 3, t: '21:00', e: '🚌', n: 'Marble Arch (bus 2)', lat: 51.5131, lng: -0.1589 },
+  { day: 4, t: '10:15', e: '🍴', n: 'Brother Marcus (brunch)', resa: true, lat: 51.4937, lng: -0.1735 },
+  { day: 4, t: '11:45', e: '🦖', n: 'Natural History Museum', resa: true, lat: 51.4967, lng: -0.1764 },
+  { day: 4, t: '15:15', e: '🛍️', n: 'Harrods', lat: 51.4994, lng: -0.1632 },
+  { day: 4, t: '18:20', e: '📍', n: 'Knightsbridge (rendez-vous)', lat: 51.5015, lng: -0.1607 },
+  { day: 4, t: '19:00', e: '🐟', n: 'Poppies Soho', resa: true, lat: 51.5131, lng: -0.1319 },
+  { day: 5, t: '09:10', e: '📸', n: 'Piccadilly Circus', lat: 51.5100, lng: -0.1347 },
+  { day: 5, t: '09:30', e: '🎄', n: 'Covent Garden', lat: 51.5117, lng: -0.1240 },
+  { day: 5, t: '10:05', e: '🧱', n: 'Leicester Square (LEGO & M&M’s)', lat: 51.5104, lng: -0.1302 },
+  { day: 5, t: '10:50', e: '🎀', n: 'Carnaby Street & Liberty', lat: 51.5135, lng: -0.1393 },
+  { day: 5, t: '11:40', e: '🧸', n: 'Hamleys', lat: 51.5128, lng: -0.1404 },
+  { day: 5, t: '14:30', e: '🎭', n: 'Wicked — Apollo Victoria', resa: true, lat: 51.4960, lng: -0.1426 }
+];
+
 const LINES = {
   walk: { c: '#e9e2d3', fg: '#3b3527', i: '🚶', n: 'À pied' },
   train: { c: '#1f7a3a', fg: '#fff', i: '🚆', n: 'Train Southern' },
@@ -422,4 +457,4 @@ function buildReminders() {
   return out.sort((a, b) => a.at - b.at);
 }
 
-if (typeof module !== 'undefined') module.exports = { TRIP, LINES, tripTime, buildReminders };
+if (typeof module !== 'undefined') module.exports = { TRIP, LINES, PLACES, tripTime, buildReminders };

@@ -4,6 +4,7 @@ Application (PWA) de notre city trip en famille à Londres, du 26 au 31 décembr
 
 - **Accueil** : compte à rebours, puis étape en cours et prochaine réservation pendant le voyage
 - **Programme** : les 6 jours, heure par heure, avec les trajets
+- **Carte** : carte de Londres (OpenStreetMap) avec les lieux du programme et notre position (point bleu). Les zones déjà regardées restent disponibles hors connexion.
 - **Capitaine** : les cartes du capitaine, stations à cocher, brevets et diplômes
 - **Résas** : réservations, billets téléchargés, préparatifs
 - **Infos** : urgences, restos et carnet gourmand, budget, transports, bingo

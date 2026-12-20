@@ -19,7 +19,7 @@
 
   // ---------- Stockage local ----------
   const KEY = 'mission-london:v1';
-  const S = Object.assign({ stops: {}, resaDl: {}, booked: {}, prep: {}, food: {}, bingo: {}, notes: {}, brevet: {}, d1: {}, notif: false, shown: {} },
+  const S = Object.assign({ stops: {}, resaDl: {}, booked: {}, prep: {}, food: {}, bingo: {}, notes: {}, brevet: {}, d1: {}, notif: false, shown: {}, home: null },
     JSON.parse(localStorage.getItem(KEY) || '{}'));
   const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 
@@ -89,12 +89,13 @@
   }
 
   // ---------- Router ----------
-  const routes = { accueil: renderHome, programme: renderProgramme, capitaine: renderCaptain, resas: renderResas, infos: renderInfos };
+  const routes = { accueil: renderHome, programme: renderProgramme, carte: renderMap, capitaine: renderCaptain, resas: renderResas, infos: renderInfos };
   function route() {
     const [tab, arg] = (location.hash.slice(1) || 'accueil').split('/');
     const fn = routes[tab] || renderHome;
     document.querySelectorAll('.tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === (routes[tab] ? tab : 'accueil')));
     document.documentElement.style.setProperty('--accent', '#15213d');
+    if (fn !== renderMap) cleanupMap();
     fn(arg);
     if (!route.keep) window.scrollTo(0, 0);
     route.keep = false;
@@ -382,6 +383,96 @@
     if (curIdx >= 0 && !route.keep) setTimeout(() => $('#s' + curIdx)?.scrollIntoView({ block: 'center', behavior: 'smooth' }), 150);
   }
 
+  // ---------- CARTE ----------
+  let MAP = null, watchId = null, me = null, meAcc = null, lastPos = null, follow = false, homeMarker = null;
+  function cleanupMap() {
+    if (watchId !== null) { navigator.geolocation.clearWatch(watchId); watchId = null; }
+    if (MAP) { MAP.remove(); MAP = null; }
+    me = meAcc = homeMarker = null; follow = false;
+    document.body.classList.remove('map-mode');
+  }
+
+  function renderMap(arg) {
+    cleanupMap();
+    const sit = situation();
+    const sel = arg !== undefined ? +arg : (sit.phase === 'during' && sit.day.n <= 5 ? sit.day.n : 0);
+    document.body.classList.add('map-mode');
+    const chips = [{ n: 0, short: 'Tout', color: '#15213d', label: 'Tous' }].concat(TRIP.days.slice(0, 5));
+    view.innerHTML = `<div id="map"></div>
+      <div class="map-top"><div class="days">${chips.map(d => `<button style="--c:${d.color}" class="${d.n === sel ? 'on' : ''}" onclick="location.hash='carte/${d.n}'"><b>${d.n ? 'J' + d.n : 'Tous'}</b><small>${d.short}</small></button>`).join('')}</div></div>
+      <div class="map-btns"><button id="homebtn" aria-label="Maison">🏡</button><button id="locbtn" aria-label="Me localiser"><span class="loc-ico"></span></button></div>
+      <div id="mapmsg" class="map-msg" ${navigator.onLine ? 'hidden' : ''}>📴 Hors connexion : seules les zones déjà regardées avec du réseau s’affichent. Les épingles et le point bleu marchent quand même.</div>`;
+
+    if (typeof L === 'undefined') { $('#map').innerHTML = '<p style="padding:20px">Carte indisponible.</p>'; return; }
+    MAP = L.map('map', { zoomControl: false, tap: true }).setView([51.505, -0.13], 12);
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(MAP);
+
+    const bounds = [];
+    PLACES.forEach(p => {
+      if (sel && p.day && p.day !== sel) return;
+      const d = p.day ? dayByN(p.day) : null;
+      const color = d ? d.color : '#5b6270';
+      const icon = L.divIcon({ className: '', html: `<div class="pin" style="--c:${color}"><span>${p.e}</span></div>`, iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] });
+      const pop = `<div class="pop-in"><b>${esc(p.n)}</b><br>${d ? `<span style="color:${color};font-weight:700">J${d.n} · ${d.short}${p.t ? ' · ' + hhmm(p.t) : ''}</span>${p.resa ? ' <span class="pill ok">✅ Réservé</span>' : ''}<br><a href="#programme/${d.n}">Voir le programme du jour →</a>` : esc(p.d || '')}</div>`;
+      L.marker([p.lat, p.lng], { icon, zIndexOffset: d ? 100 : 0 }).addTo(MAP).bindPopup(pop, { autoPanPaddingTopLeft: [12, 100], autoPanPaddingBottomRight: [70, 20] });
+      if (!sel || p.day) bounds.push([p.lat, p.lng]);
+    });
+    drawHome();
+    if (sel && bounds.length) MAP.fitBounds(bounds, { padding: [50, 70], maxZoom: 15 });
+
+    startWatch(false);
+    $('#locbtn').onclick = () => {
+      follow = true;
+      if (lastPos) MAP.flyTo(lastPos, Math.max(MAP.getZoom(), 16), { duration: .8 });
+      else { toast('Recherche de votre position…'); startWatch(true); }
+    };
+    $('#homebtn').onclick = () => {
+      if (S.home) { MAP.flyTo(S.home, 16, { duration: .8 }); homeMarker && setTimeout(() => homeMarker.openPopup(), 900); return; }
+      if (!lastPos) return toast('Activez d’abord la localisation (bouton ◎).');
+      if (confirm('Enregistrer votre position actuelle comme « Maison » ? (À faire une fois arrivés chez Helen.)')) { S.home = lastPos; save(); drawHome(); toast('Maison enregistrée 🏡'); }
+    };
+    MAP.on('dragstart', () => { follow = false; });
+    MAP.on('popupopen', e => {
+      const b = e.popup.getElement().querySelector('[data-home]');
+      if (b) b.onclick = () => {
+        if (b.dataset.home === 'del') { if (confirm('Supprimer la maison de la carte ?')) { S.home = null; save(); drawHome(); } }
+        else if (lastPos) { S.home = lastPos; save(); drawHome(); toast('Maison déplacée ici 🏡'); }
+        else toast('Position inconnue : touchez d’abord ◎');
+      };
+    });
+  }
+
+  function drawHome() {
+    if (!MAP) return;
+    if (homeMarker) { homeMarker.remove(); homeMarker = null; }
+    if (!S.home) return;
+    const icon = L.divIcon({ className: '', html: '<div class="pin" style="--c:#c9921b"><span>🏡</span></div>', iconSize: [34, 42], iconAnchor: [17, 40], popupAnchor: [0, -36] });
+    homeMarker = L.marker(S.home, { icon, zIndexOffset: 200 }).addTo(MAP)
+      .bindPopup('<div class="pop-in"><b>Maison (chez Helen)</b><br><button class="tog" data-home="move">📍 Mettre à ma position</button> <button class="tog" data-home="del">🗑️</button></div>');
+  }
+
+  function startWatch(userAsked) {
+    if (!('geolocation' in navigator)) { if (userAsked) toast('Localisation non disponible sur cet appareil.'); return; }
+    if (watchId !== null) return;
+    watchId = navigator.geolocation.watchPosition(pos => {
+      if (!MAP) return;
+      const ll = [pos.coords.latitude, pos.coords.longitude];
+      const first = !lastPos;
+      lastPos = ll;
+      if (!me) {
+        meAcc = L.circle(ll, { radius: pos.coords.accuracy, color: '#1a73e8', weight: 1, fillColor: '#1a73e8', fillOpacity: .12, interactive: false }).addTo(MAP);
+        me = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me-dot"></div>', iconSize: [22, 22], iconAnchor: [11, 11] }), zIndexOffset: 1000, interactive: false }).addTo(MAP);
+      } else { me.setLatLng(ll); meAcc.setLatLng(ll).setRadius(pos.coords.accuracy); }
+      $('#locbtn')?.classList.add('on');
+      if (follow || (first && userAsked)) MAP.panTo(ll);
+    }, err => {
+      watchId !== null && navigator.geolocation.clearWatch(watchId); watchId = null;
+      if (userAsked || err.code !== 1) toast(err.code === 1 ? 'Localisation refusée : autorisez-la dans les réglages du navigateur.' : 'Position introuvable pour le moment.');
+    }, { enableHighAccuracy: true, maximumAge: 10000, timeout: 30000 });
+  }
+  window.addEventListener('online', () => { const m = $('#mapmsg'); if (m) m.hidden = true; });
+  window.addEventListener('offline', () => { const m = $('#mapmsg'); if (m) m.hidden = false; });
+
   // ---------- CAPITAINE ----------
   function renderCaptain(arg) {
     const sit = situation();
@@ -589,7 +680,13 @@
 
   // ---------- Démarrage ----------
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('sw.js').catch(() => {});
+    const hadController = !!navigator.serviceWorker.controller;
+    let refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      // Nouvelle version publiée : on recharge une fois pour l'afficher.
+      if (hadController && !refreshing) { refreshing = true; location.reload(); }
+    });
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
   }
   route();
   scheduleNotifs();

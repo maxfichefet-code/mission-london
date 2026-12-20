@@ -217,3 +217,26 @@ textarea { width: 100%; min-height: 110px; border: 1.5px solid var(--line); bord
 #sim { background: #ffd400; color: #000; font-size: 12px; text-align: center; padding: 4px; padding-top: calc(4px + var(--safe-t)); }
 
 @media (min-width: 700px) { .hero h1 { font-size: 52px; } }
+
+/* ---------- Carte ---------- */
+body.map-mode #view { position: fixed; top: 0; left: 0; right: 0; bottom: var(--tabs-h); padding: 0; min-height: 0; }
+body.map-mode #sim:not([hidden]) ~ #view { top: calc(24px + var(--safe-t)); }
+#map { position: absolute; inset: 0; background: #e8e4da; }
+.map-top { position: absolute; top: 0; left: 0; right: 0; z-index: 500; padding-top: var(--safe-t); pointer-events: none; }
+.map-top .days { background: transparent; position: static; pointer-events: auto; padding-top: 10px; }
+.map-btns { position: absolute; right: 12px; bottom: 28px; z-index: 500; display: flex; flex-direction: column; gap: 10px; }
+.map-btns button { width: 50px; height: 50px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 3px 10px rgba(0,0,0,.25); font-size: 22px; display: grid; place-items: center; }
+.loc-ico { width: 18px; height: 18px; border-radius: 50%; border: 3px solid #5b6270; position: relative; }
+.loc-ico::after { content: ''; position: absolute; inset: 3px; border-radius: 50%; background: #5b6270; }
+#locbtn.on .loc-ico { border-color: #1a73e8; }
+#locbtn.on .loc-ico::after { background: #1a73e8; }
+.map-msg { position: absolute; left: 12px; right: 74px; bottom: 28px; z-index: 500; background: var(--navy); color: #fff; font-size: 12.5px; border-radius: 12px; padding: 9px 12px; }
+.pin { width: 34px; height: 34px; border-radius: 50% 50% 50% 0; transform: rotate(-45deg); background: var(--c); border: 2.5px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.35); display: grid; place-items: center; }
+.pin span { transform: rotate(45deg); font-size: 16px; line-height: 1; }
+.me-dot { width: 22px; height: 22px; border-radius: 50%; background: #1a73e8; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.15), 0 2px 6px rgba(0,0,0,.3); animation: mepulse 2s infinite; }
+@keyframes mepulse { 0% { box-shadow: 0 0 0 0 rgba(26,115,232,.45), 0 2px 6px rgba(0,0,0,.3); } 70% { box-shadow: 0 0 0 14px rgba(26,115,232,0), 0 2px 6px rgba(0,0,0,.3); } 100% { box-shadow: 0 0 0 0 rgba(26,115,232,0), 0 2px 6px rgba(0,0,0,.3); } }
+.pop-in { font: 14px/1.45 -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.pop-in b { font-family: 'Poppins', sans-serif; }
+.pop-in a { color: var(--navy); font-weight: 600; }
+.leaflet-control-attribution { font-size: 10px; }
+.tabs a { font-size: 10.5px; }
